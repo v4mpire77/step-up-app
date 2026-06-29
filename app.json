@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Step Up",
+    "slug": "step-up",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "step-up",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0F0A1E"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.stepup.app",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "Step Up reads your daily step count to power the leaderboard.",
+        "NSHealthUpdateUsageDescription": "Step Up writes your step goal progress."
+      }
+    },
+    "android": {
+      "package": "com.stepup.app",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#7C3AED"
+        }
+      ],
+      [
+        "expo-health-connect",
+        {
+          "package": "com.stepup.app"
+        }
+      ],
+      [
+        "react-native-health",
+        {
+          "healthSharePermission": "We need your step count to rank you on the leaderboard.",
+          "healthUpdatePermission": "We need to update your step goal progress.",
+          "isClinicalDataEnabled": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
